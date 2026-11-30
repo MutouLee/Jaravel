@@ -67,7 +67,7 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| Maven Central 发布 | 未执行(**等条件具备**) | 流程与清单见 RELEASE.md,`release` profile 已就绪(source/javadoc/GPG/Central Publishing)。卡在所有者侧的两样东西:**Central 的命名空间归属验证**与**GPG 签名密钥**。⚠ 发布之前公开 API 还能自由改,之后就是破坏性变更 —— 这一轮与上一轮的「发布前扫查」就是为此做的 |
+| Maven Central 发布 | **已执行**(2026-11-27) | `net.dobeen.jaravel` 下 35 个框架模块 + `jaravel-parent` 的 1.0.0 已在 Central,含 sources / javadoc / GPG 签名;`v1.0.0` tag 已推送(指向发布提交 `77969da`)。发布前的公开 API 扫查已完成,此后按 SemVer:破坏性变更只进下一个大版本 |
 | 文档站英文完整版 | **已完成** | `en/` 与中文页面一一对应(11 页,含两篇迁移与 API 参考);`mkdocs build --strict` 通过 |
 | IntelliJ 插件 | 未开始 | 独立项目,见 docs/15 |
 | 多租户 opt-in 包 | 不做 | 只有示例;ADR-016 |

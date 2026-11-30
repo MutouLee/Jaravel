@@ -4,7 +4,8 @@
 
 > Laravel 级开发体验,构建在 Spring Boot 之上的 Java 应用框架。
 
-**当前状态:v1.0 功能面完成,正式发布待执行(详见 [V1.0-RESULT.md](V1.0-RESULT.md))。**
+**当前状态:1.0.0 已发布到 Maven Central(2026-11-27),`v1.0.0` tag 已推送;
+GitHub Release 资产与外部 30 分钟验收收尾中(详见 [V1.0-RESULT.md](V1.0-RESULT.md))。**
 37 个框架模块、**3030 个测试**全绿(0 失败 / 12 skipped;默认套件;外部 Redis / RabbitMQ / SQS 组合未重测),
 六个示例都在构建里(`examples/{todo,blog,auth,queue,api-only,multi-tenant}`)。
 队列 / 事件 / 调度 / 邮件 / 通知 / 存储到位(v0.4),
@@ -28,7 +29,8 @@ v1.0 功能面:**`jaravel new`** 与 **`install:auth`** 可生成并跑通带认
 `examples/api-only` / `examples/multi-tenant` 补齐示例矩阵;
 [文档站](docs-site/)(快速开始 + 迁移指南 + API 参考)可 `mkdocs build --strict`;
 发布流程、`SECURITY.md`、`CHANGELOG.md`、[KNOWN-ISSUES.md](KNOWN-ISSUES.md) 已就位。
-**Maven Central 发布、tag 与外部 30 分钟验收待执行**(见 [RELEASE.md](RELEASE.md))。
+**Maven Central 已发布**(`net.dobeen.jaravel` 下 35 个框架模块 + parent);
+**GitHub Release 资产与外部 30 分钟验收待完成**(见 [RELEASE.md](RELEASE.md))。
 
 **v0.7 已收口**(详见 [V0.7-RESULT.md](V0.7-RESULT.md)):cache / session /
 queue / 广播的 **redis 驱动**已落地(`RedisStore` + `RedisQueue` +
@@ -146,7 +148,7 @@ p.save();                  // 与快照比对,只 UPDATE 变化的列
 
 ```
 DESIGN.md                 设计总纲:可行性结论、三条顶层决策、模块结构、路线图
-V1.0-RESULT.md            v1.0 结果:脚手架/示例/文档站/发布流程(含发布待执行项)
+V1.0-RESULT.md            v1.0 结果:脚手架/示例/文档站/发布流程(含发布收尾项)
 RELEASE.md                发布流程(Maven Central / GPG / tag / CLI 资产)
 SECURITY.md               漏洞报告与安全响应
 CHANGELOG.md              变更记录

@@ -45,11 +45,11 @@ public class Post extends PostBase {
 
 ## Status
 
-v1.0 is feature-complete; the public release is pending. The default suite has
+1.0.0 is published to Maven Central. The default suite has
 **3030 tests** green (0 failures / 12 skipped); parity worst case **1.28 / 1.30**.
 
 See [V1.0-RESULT.md](https://github.com/MutouLee/Jaravel/blob/main/V1.0-RESULT.md)
-for evidence and remaining release steps.
+for evidence and the remaining release wrap-up.
 
 ## Design principles
 

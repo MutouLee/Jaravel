@@ -79,6 +79,15 @@ class StarterKitTest {
                 .contains("@old('email')")
                 .doesNotContain("name=\"_token\"")
                 .doesNotContain("\\{{");
+
+        try (var walk = Files.walk(root.resolve("src/main/java/database/migrations"))) {
+            Path migration = walk.filter(p -> p.getFileName().toString()
+                            .equals("CreateAuthTables.java"))
+                    .findFirst().orElseThrow();
+            assertThat(migration.getParent().getFileName().toString())
+                    .as("迁移包名以 m_ 开头(时间戳在包名上)")
+                    .startsWith("m_");
+        }
     }
 
     /** 起一个已经跑过 new + install:auth 的项目 */
@@ -106,10 +115,14 @@ class StarterKitTest {
         assertThat(root.resolve("src/main/resources/config/api.yml")).exists();
 
         try (var walk = Files.walk(root.resolve("src/main/java/database/migrations"))) {
-            assertThat(walk.filter(p -> p.getFileName().toString()
-                            .equals("CreateApiTokensTable.java")).findFirst())
+            var migration = walk.filter(p -> p.getFileName().toString()
+                            .equals("CreateApiTokensTable.java")).findFirst();
+            assertThat(migration)
                     .as("token 表跟着 install:api 走 —— 纯浏览器应用不需要它")
                     .isPresent();
+            assertThat(migration.orElseThrow().getParent().getFileName().toString())
+                    .as("迁移包名以 m_ 开头(时间戳在包名上)")
+                    .startsWith("m_");
         }
 
         assertThat(Files.readString(

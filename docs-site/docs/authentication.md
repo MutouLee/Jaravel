@@ -14,7 +14,7 @@ jaravel install:auth
 | 文件 | 说明 |
 |---|---|
 | `app/models/User.java` | `@Model` + `@AuthModel`;password/rememberToken 带 `@Hidden` |
-| `database/migrations/m.../CreateAuthTables.java` | `users`、`password_reset_tokens` |
+| `database/migrations/m_.../CreateAuthTables.java` | `users`、`password_reset_tokens` |
 | `app/http/controllers/AuthController.java` | 注册、登录、登出、忘记密码、重置 |
 | `routes/AuthRoutes.java` | 独立的路由定义,不修改你的 `WebRoutes` |
 | `resources/views/auth/*.jblade.html` | 登录/注册/忘记密码/重置页面 |

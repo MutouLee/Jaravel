@@ -4,7 +4,7 @@ package net.dobeen.jaravel.migration;
  * 一个迁移。
  *
  * <pre>{@code
- * // database/migrations/m2026_10_29_143500/CreatePostsTable.java
+ * // database/migrations/m_2026_10_29_143500/CreatePostsTable.java
  * public class CreatePostsTable implements Migration {
  *     public void up() {
  *         Schema.create("posts", t -> {
@@ -23,7 +23,7 @@ package net.dobeen.jaravel.migration;
  * (不能以数字开头)。两个选择:
  * <ul>
  *   <li>类名带时间戳:{@code M2026_10_29_143500_CreatePostsTable} —— 又长又难读;</li>
- *   <li><b>时间戳放包路径</b>:{@code database.migrations.m2026_10_29_143500.CreatePostsTable}
+ *   <li><b>时间戳放包路径</b>:{@code database.migrations.m_2026_10_29_143500.CreatePostsTable}
  *       —— 类名干净,排序信息仍在,IDE 里按包折叠也清楚。</li>
  * </ul>
  * 选了后者。这是 Java 的文件名约束逼出来的偏离,不是设计偏好。

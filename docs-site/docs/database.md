@@ -67,7 +67,7 @@ public class CreatePostsTable implements Migration {
 }
 ```
 
-迁移类放在 `src/main/java/database/migrations/m<yyyy_MM_dd_HHmmss>/`,
+迁移类放在 `src/main/java/database/migrations/m_<yyyy_MM_dd_HHmmss>/`,
 时间戳在**包名**上。`config/jaravel.yml` 的 `jaravel.migrate.on-boot: true`
 让开发启动时自动迁移;生产走 `jaravel migrate`。
 

@@ -1,4 +1,4 @@
-package database.migrations.m2026_10_29_100100;
+package database.migrations.m_2026_10_29_100100;
 
 import net.dobeen.jaravel.migration.Migration;
 import net.dobeen.jaravel.migration.schema.Schema;

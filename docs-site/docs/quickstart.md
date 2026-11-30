@@ -77,7 +77,7 @@ mvn spring-boot:run
 | 文件 | 作用 |
 |---|---|
 | `app/models/User.java` | 用户模型(`@AuthModel` + `@Hidden` 密码列) |
-| `database/migrations/m.../CreateAuthTables.java` | `users` + `password_reset_tokens` |
+| `database/migrations/m_.../CreateAuthTables.java` | `users` + `password_reset_tokens` |
 | `app/http/controllers/AuthController.java` | 注册/登录/登出/忘记密码/重置 |
 | `routes/AuthRoutes.java` | `/login` `/register` `/dashboard` ... |
 | `resources/views/auth/*.jblade.html` | 登录、注册、重置页面 |

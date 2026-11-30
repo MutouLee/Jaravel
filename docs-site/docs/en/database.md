@@ -69,7 +69,7 @@ public class CreatePostsTable implements Migration {
 ```
 
 Migration classes live in
-`src/main/java/database/migrations/m<yyyy_MM_dd_HHmmss>/` — the timestamp is
+`src/main/java/database/migrations/m_<yyyy_MM_dd_HHmmss>/` — the timestamp is
 part of the **package name**. Setting `jaravel.migrate.on-boot: true` in
 `config/jaravel.yml` runs migrations automatically on development startup; in
 production use `jaravel migrate`.

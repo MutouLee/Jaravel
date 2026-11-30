@@ -18,11 +18,11 @@ import org.junit.jupiter.api.Test;
 import net.dobeen.jaravel.database.Connection;
 import net.dobeen.jaravel.database.JdbcConnection;
 import net.dobeen.jaravel.database.grammar.SqliteGrammar;
-import net.dobeen.jaravel.migration.fixtures.m2026_10_29_100000.CreatePosts;
-import net.dobeen.jaravel.migration.fixtures.m2026_10_29_100000.CreatePostsSameDdl;
-import net.dobeen.jaravel.migration.fixtures.m2026_10_29_110000.AddSlug;
-import net.dobeen.jaravel.migration.fixtures.m2026_10_29_120000.CreateTags;
-import net.dobeen.jaravel.migration.fixtures.m2026_10_29_130000.Failing;
+import net.dobeen.jaravel.migration.fixtures.m_2026_10_29_100000.CreatePosts;
+import net.dobeen.jaravel.migration.fixtures.m_2026_10_29_100000.CreatePostsSameDdl;
+import net.dobeen.jaravel.migration.fixtures.m_2026_10_29_110000.AddSlug;
+import net.dobeen.jaravel.migration.fixtures.m_2026_10_29_120000.CreateTags;
+import net.dobeen.jaravel.migration.fixtures.m_2026_10_29_130000.Failing;
 import net.dobeen.jaravel.migration.fixtures.misc.Irreversible;
 import net.dobeen.jaravel.migration.fixtures.misc.MysqlOnly;
 import net.dobeen.jaravel.migration.fixtures.misc.NoDown;
@@ -83,6 +83,15 @@ class MigratorTest {
                 "2026_10_29_100000_CreatePosts",
                 "2026_10_29_110000_AddSlug");
         assertThat(Schema.hasColumn("posts", "slug")).isTrue();
+    }
+
+    @Test
+    @DisplayName("记账名只取决于包里的时间戳与类名")
+    void timestampPackageDeterminesRecordedName() {
+        assertThat(migrator.nameOf(new CreatePosts()))
+                .isEqualTo("2026_10_29_100000_CreatePosts");
+        assertThat(migrator.nameOf(new CreateTags()))
+                .isEqualTo("2026_10_29_120000_CreateTags");
     }
 
     @Test

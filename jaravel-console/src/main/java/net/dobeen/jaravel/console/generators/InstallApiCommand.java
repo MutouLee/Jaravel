@@ -2,7 +2,6 @@ package net.dobeen.jaravel.console.generators;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -54,8 +53,7 @@ public final class InstallApiCommand extends GeneratorCommand {
             return 1;
         }
 
-        String migrationPackage = "database.migrations.m"
-                + Clock.localDateTime().format(DateTimeFormatter.ofPattern("yyyy_MM_dd_HHmmss"));
+        String migrationPackage = MigrationNaming.packageName(Clock.localDateTime());
 
         Map<Path, String> files = new LinkedHashMap<>();
 

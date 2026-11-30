@@ -94,3 +94,7 @@ examples/*/storage/*
 /V*-RESULT.md
 /verify-*.py
 /docs/
+
+# Python 字节码
+__pycache__/
+*.pyc

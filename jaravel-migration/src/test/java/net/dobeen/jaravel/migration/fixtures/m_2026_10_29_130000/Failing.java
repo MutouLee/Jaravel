@@ -1,4 +1,4 @@
-package net.dobeen.jaravel.migration.fixtures.m2026_10_29_130000;
+package net.dobeen.jaravel.migration.fixtures.m_2026_10_29_130000;
 
 import net.dobeen.jaravel.migration.Migration;
 import net.dobeen.jaravel.migration.schema.Schema;

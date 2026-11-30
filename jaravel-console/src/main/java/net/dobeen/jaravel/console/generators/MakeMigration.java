@@ -2,7 +2,6 @@ package net.dobeen.jaravel.console.generators;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 
 import net.dobeen.jaravel.console.Argument;
 import net.dobeen.jaravel.console.Command;
@@ -23,8 +22,8 @@ import net.dobeen.jaravel.support.Str;
  * Java 不行:类名不能以数字开头,而且同名类不能共存 ——
  * 两次 {@code add_slug_to_posts} 会撞车。
  *
- * <p>所以照 examples/blog 已经在用的那个形态:**每个迁移一个带时间戳的包**
- * ({@code database.migrations.m2026_10_29_000100.CreatePostsTable})。
+ * <p>所以采用这个形态:**每个迁移一个带时间戳的包**
+ * ({@code database.migrations.m_2026_10_29_000100.CreatePostsTable})。
  * 执行顺序由包名的字典序决定,与 Laravel 的文件名排序等价。
  */
 @Command(name = "make:migration", description = "新建一个数据库迁移", offline = true)
@@ -53,8 +52,7 @@ public final class MakeMigration extends GeneratorCommand {
 
         Guess guess = guess(raw);
         String className = Str.studly(raw);
-        String packageName = MIGRATIONS_PACKAGE + "."
-                + now.format(DateTimeFormatter.ofPattern("'m'yyyy_MM_dd_HHmmss"));
+        String packageName = MigrationNaming.packageName(now);
 
         String file = write(fileFor(packageName, className),
                 stub(guess.creating() ? "migration.create" : "migration.update")
@@ -70,8 +68,6 @@ public final class MakeMigration extends GeneratorCommand {
         }
         return 0;
     }
-
-    static final String MIGRATIONS_PACKAGE = "database.migrations";
 
     private record Guess(boolean creating, String table) {}
 

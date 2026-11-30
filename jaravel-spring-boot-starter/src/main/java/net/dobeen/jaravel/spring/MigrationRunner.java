@@ -163,7 +163,7 @@ public class MigrationRunner {
             throw new IllegalStateException("""
                     无法实例化迁移 %s:%s
                       迁移类需要一个可访问的无参构造函数。
-                      约定:database/migrations/m2026_10_29_143500/CreateTodosTable.java
+                      约定:database/migrations/m_2026_10_29_143500/CreateTodosTable.java
                       (时间戳在**包名**上 —— Java 不允许类名以数字开头,
                        见 Migration 的类注释)"""
                     .formatted(className, e.getMessage()), e);

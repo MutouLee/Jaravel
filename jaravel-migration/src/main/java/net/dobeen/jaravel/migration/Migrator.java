@@ -30,9 +30,9 @@ import net.dobeen.jaravel.support.Clock;
  */
 public final class Migrator {
 
-    /** 迁移类所在包的时间戳段:{@code m2026_10_29_143500} */
+    /** 迁移类所在包的时间戳段:{@code m_2026_10_29_143500} */
     private static final Pattern TIMESTAMP_PACKAGE =
-            Pattern.compile("(?:^|\\.)m(\\d{4}_\\d{2}_\\d{2}_\\d{6})(?:\\.|$)");
+            Pattern.compile("(?:^|\\.)m_(\\d{4}_\\d{2}_\\d{2}_\\d{6})(?:\\.|$)");
 
     private final Connection connection;
     private final String table;
@@ -340,7 +340,7 @@ public final class Migrator {
                 .toList();
         if (!withoutTimestamp.isEmpty()) {
             output.add("[警告] 以下迁移的包名里没有时间戳,执行顺序不确定:" + withoutTimestamp
-                     + "\n  约定:database.migrations.m2026_10_29_143500.CreatePostsTable");
+                     + "\n  约定:database.migrations.m_2026_10_29_143500.CreatePostsTable");
         }
         return migrations.stream()
                 .sorted(Comparator.comparing(this::nameOf))

@@ -15,7 +15,7 @@ It generates:
 | File | Description |
 |---|---|
 | `app/models/User.java` | `@Model` + `@AuthModel`; password/rememberToken carry `@Hidden` |
-| `database/migrations/m.../CreateAuthTables.java` | `users`, `password_reset_tokens` |
+| `database/migrations/m_.../CreateAuthTables.java` | `users`, `password_reset_tokens` |
 | `app/http/controllers/AuthController.java` | register, log in, log out, forgot password, reset |
 | `routes/AuthRoutes.java` | a separate route definition; your `WebRoutes` is left untouched |
 | `resources/views/auth/*.jblade.html` | login / register / forgot-password / reset pages |

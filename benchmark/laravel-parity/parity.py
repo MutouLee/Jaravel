@@ -78,7 +78,7 @@ JARAVEL = [
     ("路由",     "examples/todo/src/main/java/routes/WebRoutes.java"),
     ("模型",     "examples/todo/src/main/java/app/models/Todo.java"),
     ("控制器",   "examples/todo/src/main/java/app/http/controllers/TodoController.java"),
-    ("迁移",     "examples/todo/src/main/java/database/migrations/m2026_10_29_000000/CreateTodosTable.java"),
+    ("迁移",     "examples/todo/src/main/java/database/migrations/m_2026_10_29_000000/CreateTodosTable.java"),
     ("布局",     "examples/todo/src/main/resources/views/layouts/app.jblade.html"),
     ("列表页",   "examples/todo/src/main/resources/views/todos/index.jblade.html"),
     ("关于页",   "examples/todo/src/main/resources/views/todos/about.jblade.html"),
@@ -113,8 +113,8 @@ BLOG_JARAVEL = [
     ("控制器",    "examples/blog/src/main/java/app/http/controllers/CommentController.java"),
     ("组件类",    "examples/blog/src/main/java/app/http/components/PostCard.java"),
     ("组件模板",  "examples/blog/src/main/resources/views/components/post-card.jblade.html"),
-    ("迁移",      "examples/blog/src/main/java/database/migrations/m2026_10_29_000100/CreateBlogTables.java"),
-    ("迁移",      "examples/blog/src/main/java/database/migrations/m2026_10_29_000200/CreateTagTables.java"),
+    ("迁移",      "examples/blog/src/main/java/database/migrations/m_2026_10_29_000100/CreateBlogTables.java"),
+    ("迁移",      "examples/blog/src/main/java/database/migrations/m_2026_10_29_000200/CreateTagTables.java"),
     ("种子",      "examples/blog/src/main/java/database/seeders/BlogSeeder.java"),
     ("布局",      "examples/blog/src/main/resources/views/layouts/app.jblade.html"),
     ("列表页",    "examples/blog/src/main/resources/views/posts/index.jblade.html"),
@@ -204,7 +204,7 @@ AUTH_JARAVEL = [
     ("控制器",    "examples/auth/src/main/java/app/http/controllers/TwoFactorController.java"),
     ("控制器",    "examples/auth/src/main/java/app/http/controllers/DashboardController.java"),
     ("控制器",    "examples/auth/src/main/java/app/http/controllers/NoteController.java"),
-    ("迁移",      "examples/auth/src/main/java/database/migrations/m2026_10_29_100100/CreateAuthTables.java"),
+    ("迁移",      "examples/auth/src/main/java/database/migrations/m_2026_10_29_100100/CreateAuthTables.java"),
 ]
 
 L3 = "benchmark/laravel-parity/03-auth/laravel/"
@@ -277,7 +277,7 @@ QUEUE_JARAVEL = [
     ("邮件",      Q4 + "app/mail/InvoiceSent.java"),
     ("通知",      Q4 + "app/notifications/InvoiceReady.java"),
     ("调度",      Q4 + "app/ConsoleKernel.java"),
-    ("迁移",      Q4 + "database/migrations/m2026_10_31_090000/"
+    ("迁移",      Q4 + "database/migrations/m_2026_10_31_090000/"
                   "CreateCustomerAndNotificationTables.java"),
 ]
 

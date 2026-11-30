@@ -483,7 +483,7 @@ class ConsoleTest {
             assertThat(Artisan.call("make:model", "Post", "-mcr")).isZero();
 
             assertThat(tmp.resolve("src/main/java/app/models/Post.java")).exists();
-            assertThat(tmp.resolve("src/main/java/database/migrations/m2026_11_04_123000/CreatePostsTable.java"))
+            assertThat(tmp.resolve("src/main/java/database/migrations/m_2026_11_04_123000/CreatePostsTable.java"))
                     .as("子命令是注册表新建的实例 —— 项目根要靠 configure 钩子传下去")
                     .exists();
             Path controller = tmp.resolve("src/main/java/app/http/controllers/PostController.java");
@@ -517,10 +517,10 @@ class ConsoleTest {
             Artisan.call("make:migration", "create_posts_table");
 
             Path file = tmp.resolve(
-                    "src/main/java/database/migrations/m2026_11_04_123000/CreatePostsTable.java");
+                    "src/main/java/database/migrations/m_2026_11_04_123000/CreatePostsTable.java");
             assertThat(file).exists();
             assertThat(read(file))
-                    .contains("package database.migrations.m2026_11_04_123000;")
+                    .contains("package database.migrations.m_2026_11_04_123000;")
                     .contains("Schema.create(\"posts\"");
         }
 
@@ -531,7 +531,7 @@ class ConsoleTest {
             Artisan.call("make:migration", "add_slug_to_posts");
 
             assertThat(read(tmp.resolve(
-                    "src/main/java/database/migrations/m2026_11_04_123000/AddSlugToPosts.java")))
+                    "src/main/java/database/migrations/m_2026_11_04_123000/AddSlugToPosts.java")))
                     .contains("Schema.table(\"posts\"")
                     .doesNotContain("Schema.create");
         }
@@ -543,7 +543,7 @@ class ConsoleTest {
             Artisan.call("make:migration", "whatever", "--create=articles");
 
             assertThat(read(tmp.resolve(
-                    "src/main/java/database/migrations/m2026_11_04_123000/Whatever.java")))
+                    "src/main/java/database/migrations/m_2026_11_04_123000/Whatever.java")))
                     .contains("Schema.create(\"articles\"");
         }
 

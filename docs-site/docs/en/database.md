@@ -95,10 +95,3 @@ production use `jaravel migrate`.
 A global scope can be bypassed explicitly with `withoutGlobalScope("tenant")`.
 For a multi-tenant example see `examples/multi-tenant`: shared database +
 `tenant_id` + middleware + `@GlobalScope`.
-
-## More
-
-- Query builder / Schema / migrations:
-  [docs/05-database.md](https://github.com/MutouLee/Jaravel/blob/main/docs/05-database.md)
-- Eloquent relations / eager loading / factories:
-  [docs/06-eloquent.md](https://github.com/MutouLee/Jaravel/blob/main/docs/06-eloquent.md)

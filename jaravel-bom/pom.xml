@@ -83,7 +83,7 @@
         应用侧把 jaravel-bom 放在 spring-boot-dependencies **之前** import,
         这些条目就会先赢(同名依赖第一次声明生效)。
         不在这一层的组件(如 Spring Framework 6.2.19 的两条 critical)
-        没有 6.2.x 修复版本,见 SECURITY-AUDIT.md §5。
+        没有 6.2.x 修复版本。
       -->
       <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId><version>10.1.59</version></dependency>
       <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-el</artifactId><version>10.1.59</version></dependency>

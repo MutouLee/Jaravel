@@ -48,9 +48,6 @@ public class Post extends PostBase {
 1.0.0 is published to Maven Central. The default suite has
 **3030 tests** green (0 failures / 12 skipped); parity worst case **1.28 / 1.30**.
 
-See [V1.0-RESULT.md](https://github.com/MutouLee/Jaravel/blob/main/V1.0-RESULT.md)
-for evidence and the remaining release wrap-up.
-
 ## Design principles
 
 1. **Compile-time first** — routes, view parameters and model fields are

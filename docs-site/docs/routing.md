@@ -79,8 +79,3 @@ public Object resource(Post p){ return new PostResource(p); }
 需要手写时,等价形式是
 `<input type="hidden" name="_token" value="{{ csrf }}">` —— 令牌本身来自
 `Session.token()`,得由控制器传给模板。
-
-## 更多
-
-- 中间件、参数绑定、签名 URL、内容协商:根目录 [docs/03-routing-http.md](https://github.com/MutouLee/Jaravel/blob/main/docs/03-routing-http.md)
-- JSON 资源与分页:[docs/12-api-resources.md](https://github.com/MutouLee/Jaravel/blob/main/docs/12-api-resources.md)

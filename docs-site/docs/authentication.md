@@ -55,8 +55,7 @@ auth:
     throttle: PT60S
 ```
 
-API token / JWT guard 与 Gate/Policy 见仓库根目录
-[docs/08-auth.md](https://github.com/MutouLee/Jaravel/blob/main/docs/08-auth.md)。
+API token / JWT guard 与 Gate/Policy 见 [API 参考](api-reference.md)。
 
 ## 密码重置邮件
 
@@ -81,7 +80,7 @@ API token / JWT guard 与 Gate/Policy 见仓库根目录
 - 改页面:直接改 `resources/views/auth/*.jblade.html`;
 - 改流程:改 `AuthController` / `AuthRoutes`;
 - 换 guard:`config/auth.yml`;高安全场景可用 `jaravel-security-bridge`;
-- 邮箱验证、二步验证:见 docs/08 §6,目前不在 `install:auth` 生成范围内。
+- 邮箱验证、二步验证:框架已提供,但不在 `install:auth` 生成范围内。
 
 ## 测试
 

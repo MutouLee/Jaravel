@@ -29,7 +29,7 @@
 | 高危修复 | 30 天内(补丁版本) |
 | 中低危 | 下一个计划版本 |
 
-修复发布后会在 GitHub Security Advisory 与 CHANGELOG 中致谢(除非你要求匿名)。
+修复发布后会在 GitHub Security Advisory 与 Release Notes 中致谢(除非你要求匿名)。
 
 ## 范围
 
@@ -41,7 +41,6 @@ APT 生成的代码、官方示例中的框架用法。
 
 ## 安全默认值
 
-框架的安全默认值与检查表见 [SECURITY-AUDIT.md](SECURITY-AUDIT.md)。
-其中包括:密码哈希、会话固定防护、CSRF 常数时间比较、密码重置 token、
+框架内置:密码哈希、会话固定防护、CSRF 常数时间比较、密码重置 token、
 remember token、Cookie 标志、上传安全、CORS 默认关闭、客户端 IP 不采信
 `X-Forwarded-For` 等。

@@ -84,3 +84,13 @@ benchmark/jpa-comparison/target/
 # 示例应用的运行时产物
 examples/*/storage/*
 !examples/*/storage/.gitkeep
+
+# 开发过程文档 / 验收记录 / 一次性脚本:仅本地保留,不进仓库
+/CHANGELOG.md
+/DESIGN.md
+/KNOWN-ISSUES.md
+/RELEASE.md
+/SECURITY-AUDIT.md
+/V*-RESULT.md
+/verify-*.py
+/docs/

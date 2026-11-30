@@ -56,9 +56,8 @@ auth:
     throttle: PT60S
 ```
 
-For API token / JWT guards and Gate/Policy, see
-[docs/08-auth.md](https://github.com/MutouLee/Jaravel/blob/main/docs/08-auth.md)
-at the repository root.
+For API token / JWT guards and Gate/Policy, see the
+[API reference](api-reference.md).
 
 ## Password reset email
 
@@ -88,8 +87,8 @@ at the repository root.
 - Change the flow: edit `AuthController` / `AuthRoutes`;
 - Change the guard: `config/auth.yml`; for high-security scenarios use
   `jaravel-security-bridge`;
-- Email verification and two-factor authentication: see docs/08 §6. They are
-  not part of what `install:auth` generates today.
+- Email verification and two-factor authentication are provided by the
+  framework, but are not part of what `install:auth` generates today.
 
 ## Testing
 

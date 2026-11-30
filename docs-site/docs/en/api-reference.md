@@ -59,28 +59,6 @@ mvn -pl jaravel-eloquent javadoc:javadoc
 | `jaravel-devtools` | `FileWatcher`, `ReloadCoordinator`, `ReloadStrategy`, `HotSwapper` |
 | `jaravel-dashboard` | `DashboardService` (data source for the `/_jaravel` development dashboard) |
 
-## Module-level design documents
-
-Module design trade-offs, escape hatches and "differences from Laravel" live in
-[`docs/`](https://github.com/MutouLee/Jaravel/tree/main/docs) at the repository
-root:
-
-- [02 Containers and facades](https://github.com/MutouLee/Jaravel/blob/main/docs/02-core-container.md)
-- [03 Routing and HTTP](https://github.com/MutouLee/Jaravel/blob/main/docs/03-routing-http.md)
-- [04 jblade](https://github.com/MutouLee/Jaravel/blob/main/docs/04-view-jblade.md)
-- [05 Database](https://github.com/MutouLee/Jaravel/blob/main/docs/05-database.md)
-- [06 Eloquent](https://github.com/MutouLee/Jaravel/blob/main/docs/06-eloquent.md)
-- [07 Validation](https://github.com/MutouLee/Jaravel/blob/main/docs/07-validation.md)
-- [08 Authentication](https://github.com/MutouLee/Jaravel/blob/main/docs/08-auth.md)
-- [09 Cache/session](https://github.com/MutouLee/Jaravel/blob/main/docs/09-cache-session.md)
-- [10 Queue/events/scheduler](https://github.com/MutouLee/Jaravel/blob/main/docs/10-queue-events-scheduler.md)
-- [11 Mail/notifications/storage](https://github.com/MutouLee/Jaravel/blob/main/docs/11-mail-notifications-storage.md)
-- [12 API resources](https://github.com/MutouLee/Jaravel/blob/main/docs/12-api-resources.md)
-- [13 Console](https://github.com/MutouLee/Jaravel/blob/main/docs/13-console-artisan.md)
-- [14 Testing](https://github.com/MutouLee/Jaravel/blob/main/docs/14-testing.md)
-- [19 Broadcasting](https://github.com/MutouLee/Jaravel/blob/main/docs/19-broadcasting.md)
-- [20 Native/performance](https://github.com/MutouLee/Jaravel/blob/main/docs/20-native-and-performance.md)
-
 ## OpenAPI
 
 ```bash

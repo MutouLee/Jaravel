@@ -85,11 +85,3 @@ The equivalent hand-written form is
 `<input type="hidden" name="_token" value="{{ csrf }}">` — the token itself
 comes from `Session.token()`, and the controller has to pass it to the
 template.
-
-## More
-
-- Middleware, parameter binding, signed URLs, content negotiation: see
-  [docs/03-routing-http.md](https://github.com/MutouLee/Jaravel/blob/main/docs/03-routing-http.md)
-  at the repository root
-- JSON resources and pagination:
-  [docs/12-api-resources.md](https://github.com/MutouLee/Jaravel/blob/main/docs/12-api-resources.md)

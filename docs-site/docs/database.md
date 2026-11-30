@@ -91,8 +91,3 @@ public class CreatePostsTable implements Migration {
 
 全局作用域可用 `withoutGlobalScope("tenant")` 显式绕过。
 多租户示例见 `examples/multi-tenant`:共享库 + `tenant_id` + 中间件 + `@GlobalScope`。
-
-## 更多
-
-- 查询构造器 / Schema / 迁移:[docs/05-database.md](https://github.com/MutouLee/Jaravel/blob/main/docs/05-database.md)
-- Eloquent 关联 / 预加载 / 工厂:[docs/06-eloquent.md](https://github.com/MutouLee/Jaravel/blob/main/docs/06-eloquent.md)

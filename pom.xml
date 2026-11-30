@@ -349,7 +349,7 @@
       发布 profile。只在真正发布时启用:
         mvn -Prelease deploy
       需要 ~/.m2/settings.xml 里配置 `central` server、GPG 密钥与
-      Central Portal 命名空间;见 RELEASE.md。
+      Central Portal 命名空间。
     -->
     <profile>
       <id>release</id>

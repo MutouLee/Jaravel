@@ -49,8 +49,6 @@ public class Post extends PostBase {
 (0 失败 / 12 skipped);parity 最差 **1.28 / 1.30**;示例:`todo` / `blog` /
 `auth` / `queue` / `api-only` / `multi-tenant`。
 
-详细结果与发布收尾项见 [V1.0-RESULT.md](https://github.com/MutouLee/Jaravel/blob/main/V1.0-RESULT.md)。
-
 ## 设计原则
 
 1. **编译期优先** — 路由、视图参数、模型字段都尽量在编译期检查;

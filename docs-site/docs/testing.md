@@ -60,5 +60,3 @@ mvn test -Djaravel.testcontainers=true
 | `BrowserTest` | ✅ 真实浏览器(默认关闭) |
 | `AppTest`(无 HTTP) | ⏳ 未实现;当前用 `@SpringBootTest` 或 `FeatureTest` |
 | 隔离注解 `@RefreshDatabase` 等 | ⏳ 未实现;只有默认回滚与 `@WithoutRollback` |
-
-更完整的测试 API 与限制见 [docs/14-testing.md](https://github.com/MutouLee/Jaravel/blob/main/docs/14-testing.md)。

@@ -62,6 +62,3 @@ mvn test -Djaravel.testcontainers=true
 | `BrowserTest` | ✅ a real browser (off by default) |
 | `AppTest` (no HTTP) | ⏳ not implemented; use `@SpringBootTest` or `FeatureTest` for now |
 | Isolation annotations such as `@RefreshDatabase` | ⏳ not implemented; only the default rollback and `@WithoutRollback` |
-
-For the full testing API and its limits, see
-[docs/14-testing.md](https://github.com/MutouLee/Jaravel/blob/main/docs/14-testing.md).

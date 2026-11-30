@@ -6,7 +6,7 @@
   <parent>
     <groupId>net.dobeen.jaravel</groupId>
     <artifactId>jaravel-parent</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
   </parent>
   <artifactId>jaravel-archunit-rules</artifactId>
   <name>Jaravel :: 架构边界规则</name>

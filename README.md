@@ -60,7 +60,7 @@ CLI 的安装方式（Linux x86_64 native / jar + 依赖）见[安装文档](htt
 
 ```xml
 <properties>
-  <jaravel.version>1.0.0</jaravel.version>
+  <jaravel.version>2.0.0</jaravel.version>
 </properties>
 
 <dependencyManagement>
@@ -230,12 +230,12 @@ cd docs-site && pip install -r requirements.txt && mkdocs build --strict
 mvn -DskipTests install
 mvn -pl jaravel-cli -am package
 # Linux x86_64 native：jaravel-cli/target/jaravel
-# 其它平台：jaravel-cli/target/jaravel-cli-1.0.0.jar + 运行时依赖
+# 其它平台：jaravel-cli/target/jaravel-cli-2.0.0.jar + 运行时依赖
 ```
 
 ## 项目状态
 
-- **1.0.0** 已发布到 Maven Central（2026-11-27），`v1.0.0` tag 已推送；GitHub Release 的 native CLI 资产收尾中。
+- **2.0.0** 已打 tag `v2.0.0`；Maven Central 与 GitHub Release 由维护者执行。
 - 默认套件 **3062 个测试全绿**；37 个框架模块、6 个示例全部在 reactor 中构建。
 - 安全响应：[SECURITY.md](SECURITY.md)。
 - 当前边界：仅支持 Java 21+；Gradle 支持计划在 v1.1；Web 应用 GraalVM native 不在范围（ADR-019）；Kafka 不作为队列驱动（事件流语义需独立设计）。

@@ -45,7 +45,7 @@ public class Post extends PostBase {
 
 ## Status
 
-2.0.0 is tagged. The default suite is green; parity worst
+2.0.0 is published to Maven Central. The default suite is green; parity worst
 case **1.28 / 1.30**. See [Examples](examples.md) for `starter`, `blog`, `auth`,
 `async`, `api` and `saas`.
 

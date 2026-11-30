@@ -45,7 +45,7 @@ public class Post extends PostBase {
 
 ## 当前状态
 
-**2.0.0 已打 tag `v2.0.0`。** 默认全量测试全绿;parity 最差 **1.28 / 1.30**;
+**2.0.0 已发布到 Maven Central。** 默认全量测试全绿;parity 最差 **1.28 / 1.30**;
 示例:`starter` / `blog` / `auth` / `async` / `api` / `saas`,见[示例](examples.md)。
 
 ## 设计原则

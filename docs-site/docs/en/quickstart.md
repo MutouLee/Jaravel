@@ -6,16 +6,18 @@
 - Maven 3.9+
 - Docker only for Testcontainers / native CLI builds
 
-## Run the Todo example
+## Run the starter example
 
 ```bash
 git clone https://github.com/MutouLee/Jaravel.git
 cd Jaravel
 mvn -q -DskipTests install
-mvn -pl examples/todo spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/starter spring-boot:run
 ```
 
-Open <http://localhost:8000>.
+Open <http://localhost:8000>. See
+[`examples/blog`](https://github.com/MutouLee/Jaravel/tree/main/examples/blog)
+for a full Eloquent content site.
 
 ## Create a project
 

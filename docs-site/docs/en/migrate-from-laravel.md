@@ -50,7 +50,7 @@ safety and the Spring ecosystem.
 3. Rewrite Blade templates page by page as jblade;
 4. For authentication use `jaravel install:auth`, or bridge existing Spring
    Security (`jaravel-security-bridge`);
-5. Before migrating jobs/mail/notifications, look at `examples/queue`.
+5. Before migrating jobs/mail/notifications, look at `examples/async`.
 
 ## What does not migrate
 

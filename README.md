@@ -163,16 +163,17 @@ p.save();                                        // 与快照比对，只 UPDATE
 
 先在仓库根目录执行 `mvn -DskipTests install`，然后任选一个：
 
-| 示例 | 内容 | 启动 |
-|---|---|---|
-| [`todo`](examples/todo) | 路由 + jblade + 查询构造器 CRUD | `mvn -pl examples/todo spring-boot:run` |
-| [`blog`](examples/blog) | 关联、预加载、迁移、FormRequest，零裸 SQL | `mvn -pl examples/blog spring-boot:run` |
-| [`auth`](examples/auth) | 注册 / 登录 / 记住我 / 密码重置 / 邮箱验证 / Policy | `mvn -pl examples/auth spring-boot:run` |
-| [`queue`](examples/queue) | 队列 + 邮件 + 通知 + 调度 + 自定义命令 | `mvn -pl examples/queue spring-boot:run` |
-| [`api-only`](examples/api-only) | 纯 JSON API：资源、校验 422、404、Problem JSON | `mvn -pl examples/api-only spring-boot:run` |
-| [`multi-tenant`](examples/multi-tenant) | 共享库 + `tenant_id` + `@GlobalScope` + 租户上下文 | `mvn -pl examples/multi-tenant spring-boot:run` |
+| 示例 | 故事 | 端口 | 启动 |
+|---|---|---|---|
+| [`starter`](examples/starter) | 10 分钟上手：路由、jblade、CRUD、校验 | 8000 | `SEED_ON_BOOT=true mvn -pl examples/starter spring-boot:run` |
+| [`blog`](examples/blog) | 完整内容站：Eloquent、组件、工厂、API 资源 | 8001 | `SEED_ON_BOOT=true mvn -pl examples/blog spring-boot:run` |
+| [`auth`](examples/auth) | 账户与安全：认证、2FA、RBAC、Policy | 8002 | `SEED_ON_BOOT=true mvn -pl examples/auth spring-boot:run` |
+| [`async`](examples/async) | 异步与实时：队列、调度、邮件、通知、广播 | 8003 | `SEED_ON_BOOT=true QUEUE_WORKER_ENABLED=true mvn -pl examples/async spring-boot:run` |
+| [`api`](examples/api) | 书签 JSON API：Token/JWT、OpenAPI、幂等、限流 | 8010 | `SEED_ON_BOOT=true mvn -pl examples/api spring-boot:run` |
+| [`saas`](examples/saas) | 共享库多租户 issue tracker | 8020 | `SEED_ON_BOOT=true mvn -pl examples/saas spring-boot:run` |
 
-`blog` / `api-only` / `multi-tenant` 可加 `SEED_ON_BOOT=true` 预置演示数据。
+每个示例目录都有独立 README；完整矩阵见 [`examples/README.md`](examples/README.md) 与
+[文档站示例页](https://mutoulee.github.io/Jaravel/examples/)。默认零外部服务。
 
 ## 环境要求
 
@@ -202,7 +203,7 @@ p.save();                                        // 与快照比对，只 UPDATE
 | Spring 集成 | `jaravel-spring-boot-starter`、`jaravel-security-bridge`、`jaravel-archunit-rules` |
 | 集成测试 | `jaravel-auth-tests`、`jaravel-eloquent-tests`、`jaravel-events-tests` |
 | BOM / 覆盖率 | `jaravel-bom`、`jaravel-coverage` |
-| 示例 | `examples/{todo,blog,auth,queue,api-only,multi-tenant}` |
+| 示例 | `examples/{starter,blog,auth,async,api,saas}` |
 
 `docs-site/` 是面向使用者的文档站，`benchmark/` 是 JMH、JPA 对照与端到端吞吐基准。
 
@@ -221,7 +222,7 @@ mvn -Psecurity -DskipTests validate
 cd docs-site && pip install -r requirements.txt && mkdocs build --strict
 ```
 
-当前 `main` 分支：**3030 个测试，0 失败 / 12 skipped**（默认套件，不依赖任何外部服务）。Redis / RabbitMQ / SQS / DynamoDB 的驱动契约测试由 CI 的 `brokers` 作业在真实容器上单独执行。
+当前 `main` 分支：**3062 个测试，0 失败 / 12 skipped**（默认套件，不依赖任何外部服务）。Redis / RabbitMQ / SQS / DynamoDB 的驱动契约测试由 CI 的 `brokers` 作业在真实容器上单独执行。
 
 从源码构建 CLI：
 
@@ -235,7 +236,7 @@ mvn -pl jaravel-cli -am package
 ## 项目状态
 
 - **1.0.0** 已发布到 Maven Central（2026-11-27），`v1.0.0` tag 已推送；GitHub Release 的 native CLI 资产收尾中。
-- 默认套件 **3030 个测试全绿**；37 个框架模块、6 个示例全部在 reactor 中构建。
+- 默认套件 **3062 个测试全绿**；37 个框架模块、6 个示例全部在 reactor 中构建。
 - 安全响应：[SECURITY.md](SECURITY.md)。
 - 当前边界：仅支持 Java 21+；Gradle 支持计划在 v1.1；Web 应用 GraalVM native 不在范围（ADR-019）；Kafka 不作为队列驱动（事件流语义需独立设计）。
 

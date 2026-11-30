@@ -70,9 +70,11 @@ public class PostController {
         return Redirect.to("/").with("status", "已恢复");
     }
 
-    /** GET /api/posts */
+    /** GET /api/posts —— 与其它资源接口一致地包一层 data */
     public Object apiIndex() {
-        return Post.query().published().withAuthor().get().toList();
+        return app.http.resources.PostResource.collection(
+                Post.query().published().withAuthor().get().toList(),
+                app.http.resources.PostResource::new);
     }
 
     /**

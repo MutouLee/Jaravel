@@ -45,9 +45,8 @@ public class Post extends PostBase {
 
 ## 当前状态
 
-**1.0.0 已发布到 Maven Central。** 默认全量 **3030 条测试**全绿
-(0 失败 / 12 skipped);parity 最差 **1.28 / 1.30**;示例:`todo` / `blog` /
-`auth` / `queue` / `api-only` / `multi-tenant`。
+**1.0.0 已发布到 Maven Central。** 默认全量测试全绿;parity 最差 **1.28 / 1.30**;
+示例:`starter` / `blog` / `auth` / `async` / `api` / `saas`,见[示例](examples.md)。
 
 ## 设计原则
 

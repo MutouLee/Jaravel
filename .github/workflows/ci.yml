@@ -44,13 +44,13 @@ jobs:
           cache: maven
 
       # 示例不继承 jaravel-parent,并通过 annotationProcessorPaths /
-      # <plugin> 引用 net.dobeen.jaravel 的 SNAPSHOT 构件。Maven 不会把这些
+      # <plugin> 引用 net.dobeen.jaravel 的框架构件。Maven 不会把这些
       # 从 reactor 解析,所以先安装框架模块;jaravel-coverage 依赖
       # 示例构件,也一起排除 —— 第二阶段在完整 reactor 里解析。
       - name: install framework artifacts
         run: >
           mvn -B -ntp -Dmaven.test.skip=true install
-          -pl '!examples/todo,!examples/blog,!examples/auth,!examples/queue,!examples/api-only,!examples/multi-tenant,!jaravel-coverage'
+          -pl '!examples/starter,!examples/blog,!examples/auth,!examples/async,!examples/api,!examples/saas,!jaravel-coverage'
 
       # 默认套件不依赖外部服务:浏览器 / Testcontainers / Redis / broker
       # 相关测试按开关跳过。需要真实服务的作业另开。
@@ -178,7 +178,7 @@ jobs:
       - name: install framework artifacts
         run: >
           mvn -B -ntp -Dmaven.test.skip=true install
-          -pl '!examples/todo,!examples/blog,!examples/auth,!examples/queue,!examples/api-only,!examples/multi-tenant,!jaravel-coverage'
+          -pl '!examples/starter,!examples/blog,!examples/auth,!examples/async,!examples/api,!examples/saas,!jaravel-coverage'
 
       # ElasticMQ 没有 health-cmd(镜像里没有 shell 工具),所以在这里等端口
       # 这两个镜像里没有 shell 工具,给不了 health-cmd,所以在这里等端口
@@ -304,5 +304,5 @@ jobs:
       - name: install framework artifacts
         run: >
           mvn -B -ntp -Dmaven.test.skip=true install
-          -pl '!examples/todo,!examples/blog,!examples/auth,!examples/queue,!examples/api-only,!examples/multi-tenant,!jaravel-coverage'
+          -pl '!examples/starter,!examples/blog,!examples/auth,!examples/async,!examples/api,!examples/saas,!jaravel-coverage'
       - run: mvn -B -ntp -Psecurity -DskipTests validate

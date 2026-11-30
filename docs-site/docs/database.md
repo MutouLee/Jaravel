@@ -85,9 +85,11 @@ public class CreatePostsTable implements Migration {
 }
 
 @GlobalScope public static Query<Post> tenant(Query<Post> q) {
-    return TenantContext.current().map(t -> q.where(Post_.tenantId, t.id)).orElse(q);
+    return q.where(Post_.tenantId, TenantContext.require().id);
 }
 ```
 
-全局作用域可用 `withoutGlobalScope("tenant")` 显式绕过。
-多租户示例见 `examples/multi-tenant`:共享库 + `tenant_id` + 中间件 + `@GlobalScope`。
+`TenantContext.require()` 是 fail-closed 的：没有租户上下文就直接报错，
+不会退回一个不过滤的查询。确实需要跨租户时用
+`withoutGlobalScope("tenant")` 显式绕过。
+多租户示例见 `examples/saas`:共享库 + `tenant_id` + 中间件 + `@GlobalScope`。

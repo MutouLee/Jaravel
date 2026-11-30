@@ -75,8 +75,8 @@ class ConditionalDirectivesTest extends FeatureTest {
 
         assertThat(page).contains("已登录").doesNotContain("游客");
         assertThat(page)
-                .as("自己的那条有编辑链接")
-                .contains("href=\"/notes/" + mine.id + "/edit\"");
+                .as("自己的那条有可编辑标记(此前指向一条不存在的 /notes/{id}/edit 路由)")
+                .contains("class=\"edit\"");
         assertThat(page)
                 .as("只能有一个编辑链接 —— 两条笔记里只有一条是我的")
                 .containsOnlyOnce("class=\"edit\"");

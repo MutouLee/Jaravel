@@ -44,7 +44,7 @@ Jaravel 的目标不是「Java 版 Laravel」,而是把 Laravel 里**有唯一�
 2. 从新的 CRUD 页面开始写路由 + 控制器 + 模型;
 3. 把 Blade 模板逐页改写成 jblade;
 4. 认证用 `jaravel install:auth`,或桥接现有 Spring Security(`jaravel-security-bridge`);
-5. 迁移任务/邮件/通知时,先看 `examples/queue`。
+5. 迁移任务/邮件/通知时,先看 `examples/async`。
 
 ## 不迁的东西
 

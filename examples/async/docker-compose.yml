@@ -1,0 +1,15 @@
+# 可选的生产驱动依赖。默认示例只用 database 队列,不需要它。
+#
+#   docker compose up -d
+#   QUEUE_CONNECTION=redis QUEUE_WORKER_ENABLED=true \
+#     mvn -pl examples/async spring-boot:run
+#
+# RabbitMQ: http://localhost:15672 (guest/guest)
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]

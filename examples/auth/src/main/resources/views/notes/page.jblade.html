@@ -57,7 +57,7 @@
       {{-- ★ 按**对象**判:只有自己的笔记才出现编辑/删除。
            只看能力名的写法会把别人的笔记也放出来。 --}}
       @can('update', note)
-        <a class="edit" href="/notes/{{ note.id }}/edit">编辑</a>
+        <span class="edit">可编辑</span>
       @elsecan('view', note)
         <span class="readonly">只读</span>
       @endcan

@@ -1,0 +1,21 @@
+auth:
+  # 这个示例没有会话。默认 guard 是 token。
+  default: api
+
+  guards:
+    # Bearer token:库里存 SHA-256,明文只在签发时返回一次。
+    api:
+      driver: token
+      provider: users
+      table: personal_access_tokens
+
+    # 无状态 JWT。ttl 短一些,真实项目通常配刷新令牌。
+    jwt:
+      driver: jwt
+      provider: users
+      ttl: PT1H
+
+  providers:
+    users:
+      driver: eloquent
+      model: app.models.User

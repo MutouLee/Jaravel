@@ -35,7 +35,7 @@ import net.dobeen.jaravel.routing.RouteCollection;
  *
  * <p>**真 SQLite、真 Migrator、真路由表** —— 这些命令本身只有几十行,
  * 它们的价值全在「与运行时接得对不对」,而那恰恰是替身测不出来的
- * (docs/10 里 examples/queue 那段记的 18 个缺陷全是这一类)。
+ * (docs/10 里 examples/async 那段记的 18 个缺陷全是这一类)。
  */
 class RuntimeCommandsTest {
 

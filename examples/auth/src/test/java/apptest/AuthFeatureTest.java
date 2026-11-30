@@ -167,6 +167,18 @@ class AuthFeatureTest extends FeatureTest {
         }
 
         @Test
+        @DisplayName("★ 登录失败达到阈值后返回 429")
+        void throttlesFailedLogins() {
+            for (int i = 0; i < 5; i++) {
+                post("/login", Map.of("email", "throttle@example.com", "password", "nope"))
+                        .assertRedirect("/login");
+            }
+
+            post("/login", Map.of("email", "throttle@example.com", "password", "nope"))
+                    .assertStatus(429);
+        }
+
+        @Test
         @DisplayName("★ 未登录访问 /dashboard:浏览器 302,JSON 客户端 401")
         void guestIsRejected() {
             get("/dashboard").assertRedirect("/login");

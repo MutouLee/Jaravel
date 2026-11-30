@@ -78,12 +78,15 @@ mvn -Psecurity -DskipTests validate    # 依赖收敛
 示例:
 
 ```bash
-mvn -pl examples/todo spring-boot:run
-mvn -pl examples/blog spring-boot:run
-mvn -pl examples/auth spring-boot:run
-mvn -pl examples/api-only spring-boot:run
-mvn -pl examples/multi-tenant spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/starter spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/blog spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/auth spring-boot:run
+SEED_ON_BOOT=true QUEUE_WORKER_ENABLED=true mvn -pl examples/async spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/api spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/saas spring-boot:run
 ```
+
+端口与演示数据见[示例](examples.md)。
 
 ## 下一步
 

@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
  * 隔离策略注解的优先级(docs/14 §2.1)。
  *
  * <p>这里测的是**解析规则**,而不是迁移真的跑了 —— 后者需要一个真库,
- * 放在 examples/todo 的验收测试里。但规则本身是纯函数,而它出错的后果
+ * 放在 examples/starter 的验收测试里。但规则本身是纯函数,而它出错的后果
  * (「标了注解却没生效」)在真库测试里只会表现为一个莫名其妙的失败。
  */
 class DatabaseStrategyTest {

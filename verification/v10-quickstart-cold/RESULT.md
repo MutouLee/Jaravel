@@ -39,7 +39,7 @@ cookie jar、从应用日志里捞出的重置链接)—— 两者都不入库(`
 |---|---|---|---|
 | 01 clone | §1 | 9s | 7s |
 | 02 `mvn -DskipTests install`(45 模块) | §1 | 43s | **2772s** |
-| 03 跑 `examples/todo` + 首页断言 | §1 | 9s | 9s |
+| 03 跑 `examples/starter` + 首页断言 | §1 | 9s | 9s |
 | 04 构建 CLI + `jaravel --version` | installation.md | 42s | ✗ 网络中断(见下) |
 | 05 `jaravel new myapp` | §2 | 1s | — |
 | 06 启动生成的项目 + 首页断言 | §2 | 9s | — |
@@ -67,7 +67,7 @@ CLI 是发布页的二进制,于是 02/03/04 都不需要。今天 Central 还�
 - **02 用了 2772s(46 分钟)**,而同样这一步在依赖已缓存时是 **43s** ——
   也就是说 **98.5% 的时间是下载**。`~/.m2` 最终约 400MB,
   平均不到 150 KB/s。
-- 03(跑 `examples/todo`)在全冷下也只用 **9s**,与缓存版一致 ——
+- 03(跑 `examples/starter`)在全冷下也只用 **9s**,与缓存版一致 ——
   再次确认慢的只有下载。
 - **04 直接挂了**,不是产品问题:
   `Could not transfer artifact org.apache.maven.doxia:doxia-logging-api:jar:1.12.0

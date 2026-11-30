@@ -50,7 +50,7 @@ shared.
 Browser tests (Playwright) and Testcontainers are off by default:
 
 ```bash
-mvn -pl examples/todo -am test -Djaravel.browser.enabled=true
+mvn -pl examples/starter -am test -Djaravel.browser.enabled=true
 mvn test -Djaravel.testcontainers=true
 ```
 

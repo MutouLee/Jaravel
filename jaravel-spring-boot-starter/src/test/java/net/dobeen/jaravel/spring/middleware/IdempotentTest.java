@@ -20,7 +20,7 @@ import net.dobeen.jaravel.http.Response;
 /**
  * 幂等性中间件的核心语义(docs/12 §6.5)。
  *
- * <p>真实 HTTP 的端到端在 examples/queue 的 {@code IdempotencyFeatureTest};
+ * <p>真实 HTTP 的端到端在 examples/async 的 {@code IdempotencyFeatureTest};
  * 这里直接驱动中间件,覆盖「没有 key / 不同 key / 5xx 不缓存 / 非法 key」
  * 这些分支 —— 它们不值得各起一个 Spring 上下文。
  */

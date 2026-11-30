@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>async</artifactId>
+  <version>1.0.0</version>
+  <name>Jaravel Async 示例</name>
+  <description>异步与实时:队列 / 链 / 批 / 失败归档 / 调度 / 邮件 / 通知 / 广播</description>
+
+  <properties>
+    <!-- 示例不作为 Maven Central 构件发布 -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jaravel.version>1.0.0</jaravel.version>
+    <spring-boot.version>3.5.16</spring-boot.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!--
+        v0.9:jaravel-bom 先 import —— 它带同一 patch line 的安全覆盖
+        (Tomcat / Jackson / Netty / RabbitMQ 等),同名依赖以第一次声明为准。
+      -->
+      <dependency>
+        <groupId>net.dobeen.jaravel</groupId>
+        <artifactId>jaravel-bom</artifactId>
+        <version>${jaravel.version}</version>
+        <type>pom</type><scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type><scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- 用户侧只需要这一个 Jaravel 依赖 -->
+    <dependency>
+      <groupId>net.dobeen.jaravel</groupId>
+      <artifactId>jaravel-spring-boot-starter</artifactId>
+    </dependency>
+    <!--
+      cache 的 caffeine 驱动。jaravel-cache 对它是 optional ——
+      不引时默认驱动自动退回 array(进程内、无上限)。
+      生产环境建议显式引入:array 不会淘汰任何东西。
+    -->
+    <dependency>
+      <groupId>com.github.ben-manes.caffeine</groupId>
+      <artifactId>caffeine</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>3.47.1.0</version>
+    </dependency>
+    <!-- 可选的 broker 驱动依赖。默认的 database 队列不需要它们;
+         用 docker-compose.yml 起 Redis/RabbitMQ 后切换 QUEUE_CONNECTION。 -->
+    <dependency>
+      <groupId>io.lettuce</groupId>
+      <artifactId>lettuce-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.rabbitmq</groupId>
+      <artifactId>amqp-client</artifactId>
+      <version>5.38.0</version>
+    </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>sqs</artifactId>
+      <version>2.25.60</version>
+    </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>url-connection-client</artifactId>
+      <version>2.25.60</version>
+    </dependency>
+    <!-- FeatureTest / TestResponse / 数据库断言 / 自动回滚 -->
+    <dependency>
+      <groupId>net.dobeen.jaravel</groupId>
+      <artifactId>jaravel-testing</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- v0.9:构建期预编译 jblade 模板(含依赖里的邮件组件) -->
+      <plugin>
+        <groupId>net.dobeen.jaravel</groupId>
+        <artifactId>jaravel-maven-plugin</artifactId>
+        <version>${jaravel.version}</version>
+        <executions>
+          <execution>
+            <goals><goal>compile-views</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!--
+        覆盖率的 agent。
+
+        ★ 示例**不继承** jaravel-parent(它们刻意长得像用户自己的项目),
+        所以父 pom 里那份 jacoco 配置不作用于这里 —— 不加这几行的话,
+        这个示例的验收测试覆盖到的框架代码**一行都不算进覆盖率**。
+        而 examples/auth 一个人就有 91 条真 HTTP 测试,漏掉它等于
+        把框架覆盖率报低一大截。
+      -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.12</version>
+        <executions>
+          <execution>
+            <id>prepare-agent</id>
+            <goals><goal>prepare-agent</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <!-- Jaravel 应用不继承 spring-boot-starter-parent(用的是 jaravel-bom),
+             因此 repackage 目标必须显式绑定,否则打出的 jar 没有 Main-Class。
+             jaravel new 的脚手架需要包含这段。 -->
+        <executions>
+          <execution>
+            <goals><goal>repackage</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <compilerArgs><arg>-parameters</arg></compilerArgs>
+          <!-- @Model 的代码生成。没有它 Invoice 的父类 InvoiceBase 不存在,编译就过不去。 -->
+          <annotationProcessorPaths>
+            <path>
+              <groupId>net.dobeen.jaravel</groupId>
+              <artifactId>jaravel-eloquent-processor</artifactId>
+              <version>${jaravel.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

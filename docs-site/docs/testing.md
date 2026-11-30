@@ -48,7 +48,7 @@ jaravel test --tests 'Post*'
 浏览器测试(Playwright)与 Testcontainers 默认关闭:
 
 ```bash
-mvn -pl examples/todo -am test -Djaravel.browser.enabled=true
+mvn -pl examples/starter -am test -Djaravel.browser.enabled=true
 mvn test -Djaravel.testcontainers=true
 ```
 

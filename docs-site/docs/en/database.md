@@ -88,10 +88,12 @@ production use `jaravel migrate`.
 }
 
 @GlobalScope public static Query<Post> tenant(Query<Post> q) {
-    return TenantContext.current().map(t -> q.where(Post_.tenantId, t.id)).orElse(q);
+    return q.where(Post_.tenantId, TenantContext.require().id);
 }
 ```
 
-A global scope can be bypassed explicitly with `withoutGlobalScope("tenant")`.
-For a multi-tenant example see `examples/multi-tenant`: shared database +
+`TenantContext.require()` is fail-closed: without a tenant context it throws
+rather than returning an unfiltered query. Bypass it explicitly with
+`withoutGlobalScope("tenant")` when cross-tenant access is really intended.
+For a multi-tenant example see `examples/saas`: shared database +
 `tenant_id` + middleware + `@GlobalScope`.

@@ -99,7 +99,7 @@ step 02-install-framework \
 
 run_example() {
     cd "$ROOT/Jaravel"
-    start_app "$ROOT/Jaravel" "$EXAMPLE_PORT" 03-example -pl examples/todo
+    start_app "$ROOT/Jaravel" "$EXAMPLE_PORT" 03-example -pl examples/starter
     wait_http "http://localhost:$EXAMPLE_PORT/" 180 || { stop_app; return 1; }
     curl -fsS "http://localhost:$EXAMPLE_PORT/" -o "$OUT/03-example.home.html" || { stop_app; return 1; }
     grep -qi 'todo\|待办' "$OUT/03-example.home.html" || {

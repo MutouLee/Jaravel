@@ -26,17 +26,17 @@ jaravel --version
 
 ## 1. 先跑现成示例(2 分钟)
 
-从源码仓库跑 Todo 示例,确认环境没问题:
+从源码仓库跑 Starter 示例,确认环境没问题:
 
 ```bash
 git clone https://github.com/MutouLee/Jaravel.git
 cd Jaravel
 mvn -q -DskipTests install
-mvn -pl examples/todo spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/starter spring-boot:run
 ```
 
-打开 <http://localhost:8000>。这就是 v0.1 的垂直切片:
-路由 + jblade 页面 + 查询构造器 CRUD,零裸 SQL 的博客/待办写法。
+打开 <http://localhost:8000>。这是一个完整的小应用:会话 + CSRF、表单校验、
+编辑与筛选。想看 Eloquent 的完整内容站,见 [`examples/blog`](https://github.com/MutouLee/Jaravel/tree/main/examples/blog)。
 
 ## 2. 新建自己的项目(3 分钟)
 

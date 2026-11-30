@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>starter</artifactId>
+  <version>1.0.0</version>
+  <name>Jaravel Starter 示例</name>
+  <description>最小 Web 起步:路由 + jblade + CRUD + 校验 + 测试能力</description>
+
+  <properties>
+    <!-- 示例不作为 Maven Central 构件发布 -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jaravel.version>1.0.0</jaravel.version>
+    <spring-boot.version>3.5.16</spring-boot.version>
+    <!-- 示例不继承 jaravel-parent;Spring Boot 3.5.16 的 BOM 管理 1.21.4 -->
+    <testcontainers.version>1.21.4</testcontainers.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!--
+        Testcontainers 传递模块会被 Spring Boot BOM 拉回 1.21.4,
+        而那个版本连不上 Docker Engine 29。自己的管理条目优先于 import。
+      -->
+      <dependency><groupId>org.testcontainers</groupId><artifactId>testcontainers</artifactId><version>${testcontainers.version}</version></dependency>
+      <dependency><groupId>org.testcontainers</groupId><artifactId>jdbc</artifactId><version>${testcontainers.version}</version></dependency>
+      <dependency><groupId>org.testcontainers</groupId><artifactId>database-commons</artifactId><version>${testcontainers.version}</version></dependency>
+      <dependency><groupId>org.testcontainers</groupId><artifactId>mysql</artifactId><version>${testcontainers.version}</version></dependency>
+      <dependency><groupId>org.testcontainers</groupId><artifactId>postgresql</artifactId><version>${testcontainers.version}</version></dependency>
+
+      <!--
+        v0.9:jaravel-bom 先 import —— 它带同一 patch line 的安全覆盖
+        (Tomcat / Jackson / Netty / RabbitMQ 等),同名依赖以第一次声明为准。
+      -->
+      <dependency>
+        <groupId>net.dobeen.jaravel</groupId>
+        <artifactId>jaravel-bom</artifactId>
+        <version>${jaravel.version}</version>
+        <type>pom</type><scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type><scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- 用户侧只需要这一个 Jaravel 依赖 -->
+    <dependency>
+      <groupId>net.dobeen.jaravel</groupId>
+      <artifactId>jaravel-spring-boot-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>3.47.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>net.dobeen.jaravel</groupId>
+      <artifactId>jaravel-testing</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- BrowserTest 用;生产运行不需要它。版本由 jaravel-bom 管理 -->
+    <dependency>
+      <groupId>com.microsoft.playwright</groupId>
+      <artifactId>playwright</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- @UseDatabase(MYSQL) 的验收:Testcontainers + MySQL 驱动 -->
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>mysql</artifactId>
+      <version>${testcontainers.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>${testcontainers.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!--
+        v0.9:构建期预编译 jblade 模板。
+        process-classes 阶段跑,此时应用类已经编译好,类组件的构造函数
+        名字(需要 -parameters)才解析得到。
+      -->
+      <plugin>
+        <groupId>net.dobeen.jaravel</groupId>
+        <artifactId>jaravel-maven-plugin</artifactId>
+        <version>${jaravel.version}</version>
+        <executions>
+          <execution>
+            <goals><goal>compile-views</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!--
+        覆盖率的 agent。
+
+        ★ 示例**不继承** jaravel-parent(它们刻意长得像用户自己的项目),
+        所以父 pom 里那份 jacoco 配置不作用于这里 —— 不加这几行的话,
+        这个示例的验收测试覆盖到的框架代码**一行都不算进覆盖率**。
+        而 examples/auth 一个人就有 91 条真 HTTP 测试,漏掉它等于
+        把框架覆盖率报低一大截。
+      -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.12</version>
+        <executions>
+          <execution>
+            <id>prepare-agent</id>
+            <goals><goal>prepare-agent</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <!-- Jaravel 应用不继承 spring-boot-starter-parent(用的是 jaravel-bom),
+             因此 repackage 目标必须显式绑定,否则打出的 jar 没有 Main-Class。
+             jaravel new 的脚手架需要包含这段。 -->
+        <executions>
+          <execution>
+            <goals><goal>repackage</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <compilerArgs><arg>-parameters</arg></compilerArgs>
+          <!-- @Model 的代码生成。没有它 Todo 的父类 TodoBase 不存在,编译就过不去。 -->
+          <annotationProcessorPaths>
+            <path>
+              <groupId>net.dobeen.jaravel</groupId>
+              <artifactId>jaravel-eloquent-processor</artifactId>
+              <version>${jaravel.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

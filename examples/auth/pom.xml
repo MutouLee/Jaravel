@@ -8,7 +8,7 @@
   <artifactId>auth</artifactId>
   <version>1.0.0</version>
   <name>Jaravel Auth 示例</name>
-  <description>v0.3 切片:注册 / 登录 / 登出 / 记住我 / 密码重置 / 邮箱验证 / Policy 授权,端到端</description>
+  <description>账户与安全:认证 / 2FA / RBAC / Gate/Policy / 邮箱验证 / 密码重置</description>
 
   <properties>
     <!-- 示例不作为 Maven Central 构件发布 -->

@@ -21,6 +21,10 @@ public class BlogSeeder implements Seeder {
 
     @Override
     public void run() {
+        // 幂等:示例的 SEED_ON_BOOT 可能在同一个文件库上启动多次。
+        // author.email / post.slug 都是唯一索引,重复播种会直接失败。
+        if (Post.query().count() > 0) return;
+
         var authors = Author.factory().count(3).seed(42).create();
         var tags = Tag.factory().count(5).seed(42).create();
 

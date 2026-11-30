@@ -1,0 +1,14 @@
+server:
+  port: ${SERVER_PORT:8010}
+
+spring:
+  datasource:
+    # 用 storage/ 而不是仓库根:示例的运行时文件集中在同一个目录,
+    # 已经在 .gitignore 里。
+    url: ${DB_URL:jdbc:sqlite:storage/api.db}
+    driver-class-name: org.sqlite.JDBC
+
+logging:
+  level:
+    root: WARN
+    net.dobeen.jaravel: INFO

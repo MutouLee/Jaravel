@@ -22,7 +22,7 @@ filesystems:
     public:
       driver: local
       root: storage/app/public
-      url: ${APP_URL:http://localhost:8001}/storage
+      url: ${APP_URL:http://localhost:8002}/storage
       visibility: public
 
     # 测试用。注意 Storage.fake(...) 不需要这里注册它 ——

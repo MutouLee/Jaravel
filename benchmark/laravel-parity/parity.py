@@ -75,22 +75,26 @@ def collect(label, files, skip_css):
 # public/index.php + bootstrap/app.php 同属脚手架产物,从不手改,
 # 只算一边会让比值失真。
 JARAVEL = [
-    ("路由",     "examples/todo/src/main/java/routes/WebRoutes.java"),
-    ("模型",     "examples/todo/src/main/java/app/models/Todo.java"),
-    ("控制器",   "examples/todo/src/main/java/app/http/controllers/TodoController.java"),
-    ("迁移",     "examples/todo/src/main/java/database/migrations/m_2026_10_29_000000/CreateTodosTable.java"),
-    ("布局",     "examples/todo/src/main/resources/views/layouts/app.jblade.html"),
-    ("列表页",   "examples/todo/src/main/resources/views/todos/index.jblade.html"),
-    ("关于页",   "examples/todo/src/main/resources/views/todos/about.jblade.html"),
+    ("路由",     "examples/starter/src/main/java/routes/WebRoutes.java"),
+    ("模型",     "examples/starter/src/main/java/app/models/Todo.java"),
+    ("控制器",   "examples/starter/src/main/java/app/http/controllers/TodoController.java"),
+    ("请求",     "examples/starter/src/main/java/app/http/requests/TodoRequest.java"),
+    ("迁移",     "examples/starter/src/main/java/database/migrations/m_2026_10_29_000000/CreateTodosTable.java"),
+    ("布局",     "examples/starter/src/main/resources/views/layouts/app.jblade.html"),
+    ("列表页",   "examples/starter/src/main/resources/views/todos/index.jblade.html"),
+    ("编辑页",   "examples/starter/src/main/resources/views/todos/edit.jblade.html"),
+    ("关于页",   "examples/starter/src/main/resources/views/todos/about.jblade.html"),
 ]
 
 LARAVEL = [
     ("路由",     "benchmark/laravel-parity/01-crud-todo/laravel/routes/web.php"),
     ("模型",     "benchmark/laravel-parity/01-crud-todo/laravel/app/Models/Todo.php"),
     ("控制器",   "benchmark/laravel-parity/01-crud-todo/laravel/app/Http/Controllers/TodoController.php"),
+    ("请求",     "benchmark/laravel-parity/01-crud-todo/laravel/app/Http/Requests/TodoRequest.php"),
     ("迁移",     "benchmark/laravel-parity/01-crud-todo/laravel/database/migrations/2026_10_29_000000_create_todos_table.php"),
     ("布局",     "benchmark/laravel-parity/01-crud-todo/laravel/resources/views/layouts/app.blade.php"),
     ("列表页",   "benchmark/laravel-parity/01-crud-todo/laravel/resources/views/todos/index.blade.php"),
+    ("编辑页",   "benchmark/laravel-parity/01-crud-todo/laravel/resources/views/todos/edit.blade.php"),
     ("关于页",   "benchmark/laravel-parity/01-crud-todo/laravel/resources/views/todos/about.blade.php"),
 ]
 
@@ -259,12 +263,12 @@ AUTH_LARAVEL = [
 #    `SerializableClosure` 就地写闭包。
 #    不为了拉平而给 Laravel 也写成类 —— 那会把一个真实的劣势抹掉。
 
-Q4 = "examples/queue/src/main/java/"
+Q4 = "examples/async/src/main/java/"
 QUEUE_JARAVEL = [
     ("路由",      Q4 + "routes/WebRoutes.java"),
-    ("队列配置",  "examples/queue/src/main/resources/config/queue.yml"),
-    ("邮件配置",  "examples/queue/src/main/resources/config/mail.yml"),
-    ("调度配置",  "examples/queue/src/main/resources/config/schedule.yml"),
+    ("队列配置",  "examples/async/src/main/resources/config/queue.yml"),
+    ("邮件配置",  "examples/async/src/main/resources/config/mail.yml"),
+    ("调度配置",  "examples/async/src/main/resources/config/schedule.yml"),
     ("模型",      Q4 + "app/models/Invoice.java"),
     ("模型",      Q4 + "app/models/Customer.java"),
     ("控制器",    Q4 + "app/http/controllers/InvoiceController.java"),
@@ -328,7 +332,7 @@ QUEUE_LARAVEL = [
 # 3. **注册代码两侧都没有**:Laravel 11 自动发现 app/Console/Commands,
 #    Jaravel 自动发现 @Component 的 ConsoleCommand bean。这一条是平的。
 
-C5 = "examples/queue/src/main/java/app/console/"
+C5 = "examples/async/src/main/java/app/console/"
 CONSOLE_JARAVEL = [
     ("命令",      C5 + "SendInvoicesCommand.java"),
     ("命令",      C5 + "PruneInvoicesCommand.java"),

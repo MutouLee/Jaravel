@@ -1,0 +1,4 @@
+api:
+  version: 1.0.0
+  # RFC 7807。错误响应会变成 application/problem+json。
+  error-format: ${API_ERROR_FORMAT:problem-json}

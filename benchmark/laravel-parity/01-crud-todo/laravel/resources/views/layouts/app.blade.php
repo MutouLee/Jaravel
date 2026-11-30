@@ -12,6 +12,8 @@
            max-width:680px; margin:0 auto; padding:48px 20px; background:#fbfbfd }
     h1 { font-size:28px; margin:0 0 4px }
     .muted { color:var(--muted); font-size:14px }
+    .flash { background:#eaf2ff; border:1px solid #cddffb; color:var(--accent);
+             padding:10px 12px; border-radius:6px; margin:16px 0 }
     form.add { display:flex; gap:8px; margin:24px 0 }
     input[type=text] { flex:1; padding:10px 12px; border:1px solid var(--line);
                        border-radius:6px; font-size:15px }
@@ -25,6 +27,10 @@
     .title { flex:1 }
     .badge { font-size:12px; padding:2px 8px; border-radius:99px;
              background:#eef1f7; color:var(--muted) }
+    .filters { display:flex; gap:12px; margin:8px 0 0; font-size:14px }
+    .filters a { color:var(--muted); text-decoration:none }
+    .filters a.on { color:var(--accent); font-weight:600 }
+    .error { color:#b42318; font-size:13px; margin:4px 0 }
     .empty { text-align:center; color:var(--muted); padding:40px 0 }
     footer { margin-top:32px; font-size:13px; color:var(--muted) }
     a { color:var(--accent) }

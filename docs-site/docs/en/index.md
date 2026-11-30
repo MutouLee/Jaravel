@@ -45,8 +45,9 @@ public class Post extends PostBase {
 
 ## Status
 
-1.0.0 is published to Maven Central. The default suite has
-**3030 tests** green (0 failures / 12 skipped); parity worst case **1.28 / 1.30**.
+1.0.0 is published to Maven Central. The default suite is green; parity worst
+case **1.28 / 1.30**. See [Examples](examples.md) for `starter`, `blog`, `auth`,
+`async`, `api` and `saas`.
 
 ## Design principles
 

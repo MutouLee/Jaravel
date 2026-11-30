@@ -1,0 +1,8 @@
+jaravel:
+  migrate:
+    on-boot: true
+  seed:
+    # README 的启动命令会带上 SEED_ON_BOOT=true。
+    on-boot: ${SEED_ON_BOOT:false}
+  eloquent:
+    prevent-lazy-loading: ${PREVENT_LAZY:true}

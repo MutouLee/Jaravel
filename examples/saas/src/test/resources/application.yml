@@ -1,0 +1,12 @@
+# 测试配置:内存库,避免污染 storage/saas.db。
+# 覆盖 src/test/resources 会整体替换 main 的 application.yml,所以这里写全。
+
+spring:
+  datasource:
+    url: jdbc:sqlite:file:saastest?mode=memory&cache=shared
+    driver-class-name: org.sqlite.JDBC
+
+logging:
+  level:
+    root: WARN
+    net.dobeen.jaravel: WARN

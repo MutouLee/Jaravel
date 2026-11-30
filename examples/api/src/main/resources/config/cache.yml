@@ -1,0 +1,5 @@
+cache:
+  # 限流与幂等中间件需要缓存。单实例示例用进程内 array;
+  # 多实例部署改成 redis / database,否则阈值会被实例数乘大。
+  default: ${CACHE_DRIVER:array}
+  prefix: ${CACHE_PREFIX:api_example}

@@ -8,7 +8,7 @@
   <artifactId>blog</artifactId>
   <version>1.0.0</version>
   <name>Jaravel Blog 示例</name>
-  <description>v0.2 切片:Eloquent 关联 + 预加载 + 迁移 + FormRequest 校验,零裸 SQL</description>
+  <description>完整内容站:Eloquent 关联 / 预加载 / 软删除、工厂 / Seeder、FormRequest、jblade 组件、上传与 API 资源</description>
 
   <properties>
     <!-- 示例不作为 Maven Central 构件发布 -->

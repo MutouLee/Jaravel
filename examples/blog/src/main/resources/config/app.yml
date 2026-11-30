@@ -2,7 +2,7 @@ app:
   name: ${APP_NAME:Jaravel Blog}
   env: ${APP_ENV:local}
   debug: ${APP_DEBUG:true}
-  url: ${APP_URL:http://localhost:8000}
+  url: ${APP_URL:http://localhost:8001}
   # 会话加密、签名 URL、加密字段都依赖它。
   # ⚠ 这一行是补上的:auth 模块(v0.3)之后 Encrypter 变成**启动即校验**的
   # 饿加载 bean,而这个示例写在那之前 —— 于是它被静默压死了,

@@ -42,6 +42,7 @@ nav:
   - 迁移:
       - 从 Spring Boot 迁移: migrate-from-spring-boot.md
       - 从 Laravel 迁移: migrate-from-laravel.md
+  - 示例: examples.md
   - API 参考: api-reference.md
   - English:
       - Overview: en/index.md
@@ -56,6 +57,7 @@ nav:
       - Migration:
           - From Spring Boot: en/migrate-from-spring-boot.md
           - From Laravel: en/migrate-from-laravel.md
+      - Examples: en/examples.md
       - API Reference: en/api-reference.md
 
 markdown_extensions:

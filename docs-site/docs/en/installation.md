@@ -79,12 +79,15 @@ mvn -Psecurity -DskipTests validate    # dependency convergence
 Examples:
 
 ```bash
-mvn -pl examples/todo spring-boot:run
-mvn -pl examples/blog spring-boot:run
-mvn -pl examples/auth spring-boot:run
-mvn -pl examples/api-only spring-boot:run
-mvn -pl examples/multi-tenant spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/starter spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/blog spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/auth spring-boot:run
+SEED_ON_BOOT=true QUEUE_WORKER_ENABLED=true mvn -pl examples/async spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/api spring-boot:run
+SEED_ON_BOOT=true mvn -pl examples/saas spring-boot:run
 ```
+
+See [Examples](examples.md) for ports and demo data.
 
 ## Next
 

@@ -69,12 +69,12 @@
     <dependency><groupId>net.dobeen.jaravel</groupId><artifactId>jaravel-security-bridge</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>net.dobeen.jaravel</groupId><artifactId>jaravel-spring-boot-starter</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>net.dobeen.jaravel</groupId><artifactId>jaravel-archunit-rules</artifactId><version>${project.version}</version></dependency>
-    <dependency><groupId>com.example</groupId><artifactId>todo</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>com.example</groupId><artifactId>starter</artifactId><version>1.0.0</version></dependency>
     <dependency><groupId>com.example</groupId><artifactId>blog</artifactId><version>1.0.0</version></dependency>
     <dependency><groupId>com.example</groupId><artifactId>auth</artifactId><version>1.0.0</version></dependency>
-    <dependency><groupId>com.example</groupId><artifactId>queue</artifactId><version>1.0.0</version></dependency>
-    <dependency><groupId>com.example</groupId><artifactId>api-only</artifactId><version>1.0.0</version></dependency>
-    <dependency><groupId>com.example</groupId><artifactId>multi-tenant</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>com.example</groupId><artifactId>async</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>com.example</groupId><artifactId>api</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>com.example</groupId><artifactId>saas</artifactId><version>1.0.0</version></dependency>
 
     <dependency>
       <groupId>org.junit.jupiter</groupId>
